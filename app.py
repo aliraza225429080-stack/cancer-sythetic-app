@@ -1,17 +1,19 @@
 import zipfile
 import os
 import shutil
-if not os.path.exists("synthetic_images"):
+import streamlit as st
+if not os.path.exists("Dataset/synthetic_images"):
     if os.path.exists("synthetic_images.zip"):
         with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
             z.extractall("unzipped")
         if os.path.exists("unzipped/synthetic_images/benign"):
-            shutil.move("unzipped/synthetic_images", "synthetic_images")
+            os.makedirs("Dataset", exist_ok=True)
+            shutil.move("unzipped/synthetic_images", "Dataset/synthetic_images")
         elif os.path.exists("unzipped/benign"):
-            shutil.move("unzipped", "synthetic_images")
-if os.path.exists("synthetic_images") and not os.path.exists("original_images"):
-    shutil.copytree("synthetic_images", "original_images")
-import streamlit as st
+            os.makedirs("Dataset", exist_ok=True)
+            shutil.move("unzipped", "Dataset/synthetic_images")
+if os.path.exists("Dataset/synthetic_images") and not os.path.exists("Dataset/original_images"):
+    shutil.copytree("Dataset/synthetic_images", "Dataset/original_images")
 import os
 import numpy as np
 import matplotlib.pyplot as plt
