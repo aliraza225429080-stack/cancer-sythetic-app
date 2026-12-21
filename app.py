@@ -1,4 +1,9 @@
-import streamlit as st
+import zipfile
+import os
+if os.path.exists("synthetic_images.zip") and not os.path.exists("synthetic_images"):
+    with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
+        z.extractall(".")
+        import streamlit as st
 import os
 import numpy as np
 import matplotlib.pyplot as plt
