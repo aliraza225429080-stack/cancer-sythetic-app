@@ -21,7 +21,6 @@ if not os.path.exists("Dataset/synthetic_images/benign"):
             break
 if os.path.exists("Dataset/synthetic_images") and not os.path.exists("Dataset/original_images"):
     shutil.copytree("Dataset/synthetic_images", "Dataset/original_images")
-            shutil.move("unzipped", "Dataset/synthetic_images")
 if os.path.exists("Dataset/synthetic_images") and not os.path.exists("Dataset/original_images"):
     shutil.copytree("Dataset/synthetic_images", "Dataset/original_images")
 import os
