@@ -1,9 +1,14 @@
 import zipfile
 import os
-if os.path.exists("synthetic_images.zip") and not os.path.exists("synthetic_images"):
+import shutil
+if os.path.exists("synthetic_images.zip"):
     with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
-        z.extractall(".")
-        import streamlit as st
+        z.extractall("unzipped")
+    if os.path.exists("unzipped/synthetic_images/benign"):
+        shutil.move("unzipped/synthetic_images", "synthetic_images")
+    elif os.path.exists("unzipped/benign"):
+        shutil.move("unzipped", "synthetic_images")
+import streamlit as st
 import os
 import numpy as np
 import matplotlib.pyplot as plt
