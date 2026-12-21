@@ -2,15 +2,25 @@ import zipfile
 import os
 import shutil
 import streamlit as st
-if not os.path.exists("Dataset/synthetic_images"):
+if not os.path.exists("Dataset/synthetic_images/benign"):
     if os.path.exists("synthetic_images.zip"):
         with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
             z.extractall("unzipped")
-        if os.path.exists("unzipped/synthetic_images/benign"):
+    for root, dirs, files in os.walk("unzipped"):
+        if "benign" in dirs:
             os.makedirs("Dataset", exist_ok=True)
-            shutil.move("unzipped/synthetic_images", "Dataset/synthetic_images")
-        elif os.path.exists("unzipped/benign"):
-            os.makedirs("Dataset", exist_ok=True)
+            shutil.move(os.path.join(root, "benign"), "Dataset/synthetic_images_tmp_benign")
+            break
+    if os.path.exists("Dataset/synthetic_images_tmp_benign"):
+        os.makedirs("Dataset/synthetic_images", exist_ok=True)
+        shutil.move("Dataset/synthetic_images_tmp_benign", "Dataset/synthetic_images/benign")
+    for root, dirs, files in os.walk("unzipped"):
+        if "malignant" in dirs:
+            os.makedirs("Dataset/synthetic_images", exist_ok=True)
+            shutil.move(os.path.join(root, "malignant"), "Dataset/synthetic_images/malignant")
+            break
+if os.path.exists("Dataset/synthetic_images") and not os.path.exists("Dataset/original_images"):
+    shutil.copytree("Dataset/synthetic_images", "Dataset/original_images")
             shutil.move("unzipped", "Dataset/synthetic_images")
 if os.path.exists("Dataset/synthetic_images") and not os.path.exists("Dataset/original_images"):
     shutil.copytree("Dataset/synthetic_images", "Dataset/original_images")
