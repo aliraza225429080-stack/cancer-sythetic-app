@@ -1,13 +1,16 @@
 import zipfile
 import os
 import shutil
-if os.path.exists("synthetic_images.zip"):
-    with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
-        z.extractall("unzipped")
-    if os.path.exists("unzipped/synthetic_images/benign"):
-        shutil.move("unzipped/synthetic_images", "synthetic_images")
-    elif os.path.exists("unzipped/benign"):
-        shutil.move("unzipped", "synthetic_images")
+if not os.path.exists("synthetic_images"):
+    if os.path.exists("synthetic_images.zip"):
+        with zipfile.ZipFile("synthetic_images.zip", 'r') as z:
+            z.extractall("unzipped")
+        if os.path.exists("unzipped/synthetic_images/benign"):
+            shutil.move("unzipped/synthetic_images", "synthetic_images")
+        elif os.path.exists("unzipped/benign"):
+            shutil.move("unzipped", "synthetic_images")
+if os.path.exists("synthetic_images") and not os.path.exists("original_images"):
+    shutil.copytree("synthetic_images", "original_images")
 import streamlit as st
 import os
 import numpy as np
